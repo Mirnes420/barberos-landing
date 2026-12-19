@@ -1,23 +1,43 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { ArrowDown, ArrowRight, ArrowUpRight, CalendarDays, Check, Clock3, Coffee, Link2, Menu, PhoneOff, QrCode, Scissors, Smartphone, Users, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Brand, Onboarding, QueueCard } from '@/components/barberos/product';
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
+export const Route = createFileRoute('/')({
+  head: () => ({ meta: [
+    { title: 'BarberOS by Red.ba — Tvoj salon. Red uživo.' },
+    { name: 'description', content: 'Bez gužve i zvanja. Live red i zakazivanje termina za barbershopove — klijent uzme broj, ti radiš svoj posao.' },
+    { property: 'og:title', content: 'BarberOS — Tvoj salon. Red uživo.' },
+    { property: 'og:description', content: 'Jedan link za klijente. Jedan pregled za frizere. Isprobaj BarberOS demo.' },
+    { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' },
+  ] }), component: Home,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+function Home() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [ready, setReady] = useState(false);
+  useEffect(() => { setReady(true); }, []);
+  return <div className="landing" data-testid={ready ? 'landing-ready' : 'landing-loading'}>
+    <header className="site-header"><div className="container navbar"><Brand /><nav className={menuOpen ? 'nav-links is-open' : 'nav-links'} aria-label="Glavna navigacija"><a href="#kako-radi" onClick={() => setMenuOpen(false)}>Kako radi</a><a href="#funkcije" onClick={() => setMenuOpen(false)}>Funkcije</a><a href="#cijene" onClick={() => setMenuOpen(false)}>Cijene</a></nav><Link to="/studio-05" className="button button-nav">Isprobaj demo<ArrowUpRight size={15} /></Link><button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Zatvori meni' : 'Otvori meni'} aria-expanded={menuOpen}>{menuOpen ? <X size={22} /> : <Menu size={22} />}</button></div></header>
+    <main>
+      <section className="hero"><div className="container hero-grid"><div className="hero-copy"><span className="hero-eyebrow"><span className="tiny-dot" />MANJE ČEKANJA. VIŠE ŠIŠANJA.</span><h1>Tvoj salon.<br />Red uživo.<br /><span>Bez gužve<br className="mobile-break" /> i zvanja.</span></h1><p>Klijent odabere frizera i uslugu, uzme broj ili zakaže termin. Prati svoj red na telefonu. Ti se posveti onome što radiš najbolje.</p><div className="hero-actions"><Link to="/studio-05" className="button button-copper">Pogledaj live demo<ArrowUpRight size={18} /></Link><Onboarding /></div><div className="hero-checks"><span><Check size={14} />Bez instaliranja aplikacije</span><span><Check size={14} />Spreman za 5 minuta</span></div></div><div className="hero-product"><div className="product-label"><span className="label-line" />TVOJ SALON, SAMO ORGANIZOVANIJI.</div><QueueCard /><div className="floating-ticket"><span className="floating-icon"><Check size={18} /></span><div><strong>Tvoj broj je #17</strong><span>Dođi kad budeš na redu. Ne prije.</span></div></div><span className="product-caption"><span className="tiny-dot" />Ovako izgleda mirniji radni dan.</span></div></div><div className="container hero-bottom"><span>NAPRAVLJEN ZA BARBERSHOPOVE. NE ZA SVE OSTALE.</span><a href="#kako-radi">Upoznaj BarberOS<ArrowDown size={15} /></a></div></section>
+      <section className="benefits"><div className="container benefits-grid">{[
+        { icon: Clock3, title: 'Kraj praznog čekanja.', text: 'Klijenti vide koliko treba čekati prije nego što izađu iz kuće. Bez sjedenja u salonu satima.' },
+        { icon: PhoneOff, title: 'Manje propuštenih poziva.', text: 'Usluge, frizeri i termini na jednom linku. U Instagram biografiji ili na vratima salona.' },
+        { icon: Scissors, title: 'Ti držiš sve pod kontrolom.', text: 'Pozovi sljedećeg, pauziraj red ili ubaci zakazani termin. Jedan klik. Bez haosa.' },
+      ].map(({ icon: Icon, title, text }) => <article key={title}><Icon size={23} strokeWidth={1.5} /><h3>{title}</h3><p>{text}</p></article>)}</div></section>
+      <section id="kako-radi" className="how-section section-space"><div className="container"><div className="section-heading"><div><span className="eyebrow">KAKO RADI</span><h2>Tri koraka.<br />Nijedan poziv.</h2></div><p>Jednostavno za klijenta.<br />Još jednostavnije za tebe.</p></div><div className="steps-grid">{[
+        { number: '01', icon: Smartphone, title: 'Otvori link. Odabere tebe.', text: 'Klijent skenira QR kod ili otvori link. Odabere frizera i uslugu, bez instaliranja aplikacije.', detail: 'SKENIRAJ → ODABERI' },
+        { number: '02', icon: Users, title: 'Uzme broj. Prati red.', text: 'Vidi svoju poziciju i procijenjeno vrijeme dolaska na telefonu. Njegovo vrijeme ostaje njegovo.', detail: 'BROJ #17 · JOŠ ~25 MIN' },
+        { number: '03', icon: Scissors, title: 'Ti šišaš. Sistem vodi red.', text: 'Trajanja usluga, pauze i zakazani dolasci uklapaju se u raspored. Ti samo pozoveš sljedećeg.', detail: 'SLJEDEĆI KLIJENT →' },
+      ].map(({ number, icon: Icon, title, text, detail }) => <article className="step" key={number}><div className="step-top"><span>{number}</span><Icon size={22} strokeWidth={1.4} /></div><h3>{title}</h3><p>{text}</p><span className="step-detail">{detail}</span></article>)}</div></div></section>
+      <section id="funkcije" className="features-section section-space"><div className="container"><div className="section-heading"><div><span className="eyebrow">SVE ŠTO TI TREBA. NIŠTA VIŠKA.</span><h2>Tvoj način rada.<br />Bolje posložen.</h2></div><p>Ne mijenjaj kako radiš.<br />Samo izbaci ono što te usporava.</p></div><div className="bento-grid"><article className="feature feature-large"><div className="feature-copy"><span className="feature-icon"><Users size={22} /></span><h3>Walk-in red + termini.<br />Konačno zajedno.</h3><p>Klijenti bez najave i zakazani termini u jednom rasporedu. Bez preklapanja. Bez „samo da ubacim još jednog“.</p><span className="feature-tag"><span className="tiny-dot" />JEDAN RASPORED. PUNA KONTROLA.</span></div><div className="schedule-preview"><div className="schedule-title"><CalendarDays size={14} /><span>Danas, Mirzin raspored</span><span>•••</span></div><div className="schedule-row"><span>10:00</span><div><strong>#14 · Šišanje + brada</strong><small>Walk-in <span>U toku</span></small></div></div><div className="schedule-row booked"><span>10:30</span><div><strong>Zakazani termin</strong><small>Šišanje · 30 min<CalendarDays size={12} /></small></div></div><div className="schedule-row"><span>11:00</span><div><strong>#15 · Šišanje</strong><small>Walk-in <span>Sljedeći</span></small></div></div></div></article><article className="feature"><span className="feature-icon"><Clock3 size={22} /></span><h3>Tvoj tempo.<br />Tvoja trajanja.</h3><p>Šišanje nije isto kod svakog frizera. Podesi trajanje svake usluge za svakog člana ekipe.</p><div className="duration-preview"><span>Šišanje<strong>30 min</strong></span><span>Šišanje + brada<strong>45 min</strong></span></div></article><article className="feature"><span className="feature-icon"><Coffee size={22} /></span><h3>I pauza ima<br />svoje mjesto.</h3><p>Radno vrijeme po danima i automatske pauze. Jer i frizer zaslužuje kafu na miru.</p><div className="break-preview"><Coffee size={16} /><span>Pauza za kafu</span><strong>12:00 – 12:30</strong></div></article><article className="feature feature-qr"><div><span className="feature-icon"><QrCode size={22} /></span><h3>Jedan QR.<br />Otvorena vrata.</h3><p>QR kod spreman za štampu. Zalijepi na izlog i pusti klijente da sami uđu u red.</p><span className="feature-tag"><Link2 size={12} />TVOJ SALON. TVOJ LINK.</span></div><div className="qr-preview" aria-label="Ilustracija QR koda"><QrCode size={86} strokeWidth={1.5} /><span>UZMI SVOJ BROJ</span><small>barberos / studio-05</small></div></article></div></div></section>
+      <section id="cijene" className="pricing-section section-space"><div className="container"><div className="pricing-heading"><span className="eyebrow">JEDNOSTAVNE CIJENE</span><h2>Jedan salon ili cijela mreža.</h2><p>Raste tvoj posao. Raste i BarberOS s tobom.</p></div><div className="pricing-grid">{[
+        { title: 'Jedan salon', subtitle: 'Jedan vlasnik. Jedan organizovan salon.', price: '50', suffix: '', scope: '1 vlasnik · 1 salon', cta: 'Odaberi jedan salon', icon: Scissors, pro: false },
+        { title: 'Dva salona', subtitle: 'Dvije lokacije. Jedan pregled.', price: '85', suffix: '', scope: '2 salona', cta: 'Odaberi dva salona', icon: Users, pro: true },
+        { title: 'Više salona', subtitle: 'Za ekipu koja ne staje na dvije lokacije.', price: '150', suffix: '+', scope: 'Više salona · po dogovoru', cta: 'Dogovorimo tvoju ponudu', icon: CalendarDays, pro: false },
+      ].map(({ title, subtitle, price, suffix, scope, cta, icon: Icon, pro }) => <article className={`price-card ${pro ? 'price-pro' : ''}`} key={title}>{pro && <span className="recommended">ZA DVIJE LOKACIJE</span>}<span className="plan-icon"><Icon size={22} /></span><h3>{title}</h3><p>{subtitle}</p><div className="price"><strong>{price}{suffix}</strong><small>BAM / mjesečno</small><span>{scope}</span></div><Onboarding className={`button ${pro ? 'button-copper' : 'button-price'}`}>{cta}</Onboarding><ul>{['Live walk-in red i zakazivanje termina', 'Usluge i trajanja po frizeru', 'Rasporedi i automatske pauze', 'Link salona i QR kod'].map(item => <li key={item}><Check size={16} />{item}</li>)}</ul></article>)}</div><div className="pricing-note"><Check size={15} />Bez skrivenih ugovora.<span />Postavljanje za 5 minuta.</div></div></section>
+      <section className="closing-section"><div className="container closing-content"><span className="eyebrow">DOBRA FRIZURA POČINJE DOBRIM REDOM.</span><h2>Spreman da izbaciš<br />papir i olovku iz salona?</h2><p>Manje organizovanja. Više onoga zbog čega si otvorio salon.</p><Onboarding className="button button-copper">Hajde da sredimo tvoj red</Onboarding><Link to="/studio-05" className="closing-demo">Ili prvo pogledaj demo<ArrowUpRight size={15} /></Link><Scissors className="closing-scissors" strokeWidth={0.6} aria-hidden="true" /></div></section>
+    </main><footer className="footer"><div className="container footer-top"><Brand footer /><span>Pravi red. Dobar posao.</span><div><a href="#kako-radi">Kako radi</a><a href="#funkcije">Funkcije</a><a href="#cijene">Cijene</a></div></div><div className="container footer-bottom"><span>© {new Date().getFullYear()} BarberOS · Red.ba</span><span>Napravljeno za ljude koji znaju svoj zanat.</span><a href="#">Nazad na vrh ↑</a></div></footer>
+  </div>;
 }

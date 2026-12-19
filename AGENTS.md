@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Use TanStack Start file routes with shared BarberOS presentation in `src/components/barberos`, keeping the landing page and salon demo visually consistent.
+- Keep all browser-persisted demo queue reads and writes in `src/lib/demo-queue.ts` so a future connected service can replace the storage boundary.
